@@ -1,0 +1,10 @@
+# VulnTrack - root proyek.
+# Membuka http://localhost/vulntrack/ langsung diarahkan ke folder public/,
+# sehingga file di app/ dan database/ tidak dapat diakses lewat browser.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+Options -Indexes

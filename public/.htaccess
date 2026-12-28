@@ -1,0 +1,20 @@
+# VulnTrack - folder public satu-satunya yang boleh diakses lewat browser.
+# Semua request yang bukan file ada dialihkan ke index.php (front controller).
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jika request cocok dengan file atau folder yang benar-benar ada, langsung layani.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Selain itu, teruskan ke index.php. Query string tetap disertakan.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+</IfModule>
