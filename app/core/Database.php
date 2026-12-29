@@ -6,10 +6,6 @@ namespace App\Core;
 use PDO;
 use PDOException;
 
-/**
- * Koneksi database tunggal (Singleton) menggunakan PHP PDO.
- * Semua kueri di aplikasi ini melewati objek ini dengan prepared statement.
- */
 final class Database
 {
     private static ?PDO $pdo = null;
@@ -27,12 +23,20 @@ final class Database
             );
 
             try {
-                self::$pdo = new PDO($dsn, $db['user'], $db['pass'], [
-                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,   // kesalahan melempar exception
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,         // hasil berupa array asosiatif
-                    PDO::ATTR_EMULATE_PREPARES   => false,                    // prepared statement asli MySQL
-                    PDO::ATTR_STRINGIFY_FETCHES  => false,                    // angka tetap angka
-                ]);
+                $options = [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+                PDO::ATTR_STRINGIFY_FETCHES  => false,
+            ];
+                // Aktifkan SSL otomatis jika berjalan di server Linux/Vercel (bukan localhost)
+                if ($db['host'] !== '127.0.0.1' && $db['host'] !== 'localhost') {
+                    $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+                }
+
+                self::$pdo = new PDO($dsn, $db['user'], $db['pass'], $options);
+                    
             } catch (PDOException $e) {
                 // Koneksi gagal: tampilkan halaman bantu, bukan pesan mentah.
                 http_response_code(500);

@@ -1,17 +1,3 @@
--- ============================================================================
---  VulnTrack - Web Application Vulnerability Management Platform
---  Skema database MySQL / MariaDB + data contoh (demo)
--- ----------------------------------------------------------------------------
---  Cara import:
---  1. Buka http://localhost/phpmyadmin di XAMPP
---  2. Pilih tab "SQL", tempel isi file ini, lalu klik "Kirim" (Go)
---     atau gunakan tab "Import" dan pilih file vulntrack.sql
---  3. Login default: admin / Admin123!  (segera ganti di Profile Settings)
---
---  Data contoh bersifat fiktif dan dapat dihapus setelah mencoba aplikasi.
---  Bagian data contoh diawali komentar "DATA CONTOH".
--- ============================================================================
-
 CREATE DATABASE IF NOT EXISTS vulntrack
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
