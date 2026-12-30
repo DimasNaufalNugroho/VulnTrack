@@ -13,7 +13,7 @@ $identifier = old('identifier');
         </a>
 
         <div class="auth-hero-body">
-            <p class="auth-eyebrow">Portfolio Project · Cybersecurity</p>
+            <p class="auth-eyebrow">Project · Cybersecurity</p>
             <h1>Dokumentasikan setiap temuan keamanan dengan rapi.</h1>
             <p class="auth-lead">VulnTrack membantu pentester mencatat kerentanan aplikasi web, menghitung skor CVSS v3.1, memantau status perbaikan, dan menyusun laporan pengujian dalam satu tempat.</p>
 
@@ -62,8 +62,8 @@ $identifier = old('identifier');
                 <button type="submit" class="btn btn-primary btn-block">Masuk ke Dashboard</button>
             </form>
 
-            <p class="auth-hint">Akun bawaan: <code>admin</code> / kata sandi <code>Admin123!</code> (hanya untuk pertama kali, segera ganti setelah masuk).</p>
+            <p class="auth-hint"> Demo pakai akun ini ya: <code>admin</code> / kata sandi <code>Admin123!</code> (kalau ada gangguan, bisa hubungi melalui halaman contact).</p>
         </div>
-        <p class="auth-copy">© <?= date('Y') ?> VulnTrack · Proyek portofolio untuk pemula Cybersecurity</p>
+        <p class="auth-copy">© <?= date('Y') ?> VulnTrack · Web Development | Cybersecurity</p>
     </section>
 </div>

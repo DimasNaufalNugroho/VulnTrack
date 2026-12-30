@@ -21,7 +21,7 @@ return [
         'url_mode'         => 'path',
 
         // Sesi otomatis berakhir setelah tidak ada aktivitas selama ini (detik).
-        'session_lifetime' => 3600,
+        'session_lifetime' => 7200,
     ],
 
     'db' => [
