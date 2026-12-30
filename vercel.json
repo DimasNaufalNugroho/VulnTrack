@@ -6,7 +6,11 @@
   },
   "routes": [
     {
-      "src": "/(css|js|images|assets)/(.*)",
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot))",
+      "dest": "/public/$1"
+    },
+    {
+      "src": "/(assets|css|js|img|images|uploads)/(.*)",
       "dest": "/public/$1/$2"
     },
     {
