@@ -46,6 +46,10 @@ function client_ip(): string
 /** Path dasar aplikasi, terdeteksi otomatis, mis. "/vulntrack/public" atau "". */
 function base_url(): string
 {
+    if (defined('APP_BASE_URL')) {
+        return APP_BASE_URL;
+    }
+
     static $base = null;
     if ($base === null) {
         $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php');
